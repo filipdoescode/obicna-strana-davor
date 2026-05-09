@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { createServerClient } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
   const { email, name } = await req.json();
@@ -8,6 +8,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Valid email is required." }, { status: 400 });
   }
 
+  const supabase = createServerClient();
   const { error } = await supabase
     .from("newsletter_subscribers")
     .insert([{ email: email.toLowerCase().trim(), name: name?.trim() || null }]);
