@@ -13,6 +13,7 @@ export async function POST(req: NextRequest) {
     .insert([{ email: email.toLowerCase().trim(), name: name?.trim() || null }]);
 
   if (error) {
+    console.error("[subscribe] Supabase error:", error.code, error.message);
     if (error.code === "23505") {
       return NextResponse.json({ error: "You're already subscribed!" }, { status: 409 });
     }
